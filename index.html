@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué es Claude Cowork y cómo trabaja sobre tus archivos?</title>
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background: #f0f2f5; color: #333; }
+    .slide { width: 100%; max-width: 1024px; margin: 20px auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); overflow: hidden; min-height: 500px; display: flex; flex-direction: column; }
+    .slide-header { background: #3d5a96; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .slide-header h2 { color: #fff; font-size: 20px; font-weight: 700; }
+    .slide-header .num { color: rgba(255,255,255,0.6); font-size: 14px; }
+    .slide-body { padding: 30px; flex: 1; }
+    .slide-footer { background: #2e4575; padding: 10px 30px; display: flex; justify-content: space-between; color: rgba(255,255,255,0.7); font-size: 12px; }
+    .portada { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+    .portada-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #3d5a96 0%, #e8755c 50%, #d05a7e 100%); z-index: 0; }
+    .portada .franja1 { position: absolute; bottom: 0; left: 0; right: 0; height: 12px; background: #e8755c; z-index: 1; }
+    .portada .franja2 { position: absolute; top: 0; right: 0; width: 25%; height: 8%; background: #d05a7e; z-index: 1; }
+    .portada .franja3 { position: absolute; bottom: 0; left: 0; width: 10%; height: 18%; background: #d05a7e; z-index: 1; }
+    .portada .franja4 { position: absolute; bottom: 0; right: 0; width: 15%; height: 12%; background: #e8755c; z-index: 1; }
+    .portada-content { position: relative; z-index: 2; padding: 40px; }
+    .portada .campus { color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 4px; font-weight: 700; margin-bottom: 40px; }
+    .portada h1 { color: #fff; font-size: 48px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; text-shadow: 3px 3px 12px rgba(0,0,0,0.2); }
+    .portada h1 span { display: block; font-size: 32px; font-weight: 600; }
+    .portada .tema-label { color: rgba(255,255,255,0.85); font-size: 18px; margin-top: 50px; }
+    .portada .tema { color: #fff; font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .portada .instituto { color: rgba(255,255,255,0.75); font-size: 15px; margin-top: 50px; }
+    .portada .fecha { color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 10px; }
+    h3 { color: #3d5a96; font-size: 22px; margin-bottom: 20px; }
+    h4 { color: #3d5a96; font-size: 18px; margin-bottom: 12px; }
+    .block { background: #fdf4f0; border-left: 5px solid #e8755c; padding: 18px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+    .block-title { font-weight: 700; color: #e8755c; margin-bottom: 6px; }
+    .block-blue { background: #eff2f8; border-left: 5px solid #3d5a96; }
+    .block-blue .block-title { color: #3d5a96; }
+    .block-pink { background: #fdf0f4; border-left: 5px solid #d05a7e; }
+    .block-pink .block-title { color: #d05a7e; }
+    .block-vino { background: #fdf0f2; border-left: 5px solid #691b31; }
+    .block-vino .block-title { color: #691b31; }
+    ul, ol { padding-left: 22px; line-height: 2; }
+    li { margin-bottom: 4px; }
+    .columns { display: flex; gap: 30px; }
+    .columns > div { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+    th { background: #3d5a96; color: #fff; }
+    tr:nth-child(even) { background: #f8f9fc; }
+    .tag { display: inline-block; background: #3d5a96; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+    .center { text-align: center; }
+    .final { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; text-align: center; }
+    .final h2 { color: #3d5a96; font-size: 32px; margin-bottom: 20px; }
+    .final p { color: #666; font-size: 18px; }
+    .nav-bar { max-width: 1024px; margin: 10px auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .nav-bar button { background: #3d5a96; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; transition: all 0.2s; }
+    .nav-bar button:hover { background: #e8755c; transform: translateY(-2px); }
+    .nav-bar button.activo { background: #d05a7e; }
+    .nav-controls { max-width: 1024px; margin: 10px auto; display: flex; gap: 10px; justify-content: center; }
+    .nav-controls button { background: #3d5a96; color: #fff; border: none; padding: 10px 28px; border-radius: 25px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; transition: all 0.2s; }
+    .nav-controls button:hover { background: #e8755c; transform: scale(1.05); }
+    .counter { max-width: 1024px; margin: 5px auto; text-align: center; font-size: 13px; color: #888; }
+    @media (max-width: 768px) {
+        .portada h1 { font-size: 32px; }
+        .portada h1 span { font-size: 24px; }
+        .portada .tema { font-size: 20px; }
+        .columns { flex-direction: column; }
+        .slide-body { padding: 20px; }
+        .slide-header h2 { font-size: 16px; }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+const PORTADA = {
+    "etiqueta": "Tema 2.1 — Unidad 2",
+    "tema": "¿Qué es Claude Cowork<br>y cómo trabaja sobre<br>tus archivos?",
+    "instituto": "Instituto de Capacitación para el Trabajo del Estado de Hidalgo"
+};
+const slides = [
+    {
+        "tipo": "portada"
+    },
+    {
+        "titulo": "Índice",
+        "num": "2 / 32",
+        "body": "<div class=\"columns\"><div><strong style=\"color:#3d5a96;\">1. Entender</strong><br>- Qué es un agente<br>- Claude Cowork<br>- Chat vs Cowork<br>- De Claude Code a Cowork<br><br><strong style=\"color:#3d5a96;\">2. Usar</strong><br>- Dónde corre<br>- Superficies<br>- Requisitos y planes<br>- Primeros pasos</div><div><strong style=\"color:#3d5a96;\">3. Aprovechar</strong><br>- Qué pedirle<br>- Ejemplo real<br>- Entregables<br>- Subagentes<br><br><strong style=\"color:#3d5a96;\">4. Cerrar</strong><br>- Ejercicio y checklist<br>- Resumen<br>- Autoevaluación<br>- Glosario y recursos</div></div>"
+    },
+    {
+        "titulo": "Objetivo de aprendizaje",
+        "num": "3 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Al terminar podrás <strong>explicar qué es Claude Cowork, reconocer cómo trabaja y ejecutar tu primera tarea</strong> sobre los archivos de tu negocio.</p><div class=\"block\"><div class=\"block-title\">Lo que sabrás hacer</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Diferenciar un chat de un agente de trabajo.</li><li>Identificar dónde corre Cowork y qué necesitas para usarlo.</li><li>Reconocer el ciclo plan, ejecución y entrega.</li><li>Decidir qué tareas conviene delegarle.</li></ul></div>"
+    },
+    {
+        "titulo": "¿Qué es un agente?",
+        "num": "4 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Un agente es un sistema de inteligencia artificial que <strong>recibe un objetivo y actúa</strong> para cumplirlo.</p><div class=\"columns\"><div><div class=\"block\"><div class=\"block-title\">Un chat</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Responde un mensaje.</li><li>Espera la siguiente pregunta.</li><li>No toca archivos.</li></ul></div></div><div><div class=\"block block-blue\"><div class=\"block-title\">Un agente</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Analiza el objetivo.</li><li>Planea pasos.</li><li>Ejecuta y entrega.</li></ul></div></div></div><div class=\"block block-pink\"><div class=\"block-title\">La diferencia clave</div>El agente trabaja por ti; el chat conversa contigo.</div>"
+    },
+    {
+        "titulo": "¿Qué es Claude Cowork?",
+        "num": "5 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Claude Cowork es el <strong>agente de trabajo de Anthropic</strong>: usa la misma arquitectura de Claude Code, pero sin terminal y para tareas de escritorio.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Lee y escribe archivos de las carpetas que autorizas.</li><li>Planifica tareas de varios pasos.</li><li>Produce documentos en Word, Excel, PowerPoint y PDF.</li><li>Coordina subagentes para avanzar en paralelo.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">En una frase</div>Le describes un resultado, se aleja a trabajar y vuelve con el trabajo terminado.</div>"
+    },
+    {
+        "titulo": "Chat vs Cowork",
+        "num": "6 / 32",
+        "body": "<table><tr><th>Aspecto</th><th>Chat de Claude</th><th>Claude Cowork</th></tr><tr><td>Qué recibe</td><td>Una pregunta o un texto</td><td>Un objetivo con archivos y contexto</td></tr><tr><td>Qué hace</td><td>Responde, redacta, explica</td><td>Planea, ejecuta pasos y crea archivos</td></tr><tr><td>Dónde trabaja</td><td>En la conversación</td><td>En la nube, con acceso a tus carpetas</td></tr><tr><td>Qué entrega</td><td>Texto en el chat</td><td>Word, Excel, PDF y carpetas ordenadas</td></tr><tr><td>Quién aprueba</td><td>Tú, al leer</td><td>Tú, al autorizar y revisar</td></tr></table>"
+    },
+    {
+        "titulo": "De Claude Code a Cowork",
+        "num": "7 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Anthropic describe Cowork como <strong>«Claude Code para el resto del trabajo»</strong>.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Claude Code nació para programadores, en la terminal.</li><li>Cowork lleva la misma capacidad a personas que no programan.</li><li>Cambia la interfaz, no la lógica del agente.</li><li>El objetivo es delegar trabajo de escritorio, no escribir código.</li></ul><div class=\"block block-pink\"><div class=\"block-title\">Por qué importa</div>Si entiendes Codex o Claude Code, ya entiendes la mitad de Cowork.</div>"
+    },
+    {
+        "titulo": "Cómo trabaja: el ciclo",
+        "num": "8 / 32",
+        "body": "<div class=\"block block-blue center\" style=\"font-size:18px;\">Analizar → Planear → Ejecutar → Entregar → Ajustar</div><ol style=\"font-size:16px;line-height:2.1;\"><li><strong>Analiza:</strong> lee la instrucción y detecta lo que falta.</li><li><strong>Planea:</strong> propone los pasos antes de tocar archivos.</li><li><strong>Ejecuta:</strong> lee, calcula y genera dentro del espacio permitido.</li><li><strong>Entrega:</strong> deja los archivos en la sesión para revisarlos.</li><li><strong>Ajusta:</strong> corrige sobre lo hecho si pides cambios.</li></ol><div class=\"block block-blue\"><div class=\"block-title\">Transparencia</div>Ves el plan, el avance y los archivos creados. Puedes intervenir en cualquier momento.</div>"
+    },
+    {
+        "titulo": "Dónde corre",
+        "num": "9 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Las sesiones de Cowork <strong>corren en la nube de Anthropic</strong>, en un entorno aislado.</p><div class=\"columns\"><div><div class=\"block block-blue\"><div class=\"block-title\">Qué significa</div><ul style=\"font-size:16px;line-height:2.1;\"><li>El trabajo sigue si cierras la laptop.</li><li>Puedes abrir la misma sesión en otro dispositivo.</li><li>Tus archivos y sesiones quedan con tu cuenta.</li></ul></div></div><div><div class=\"block\"><div class=\"block-title\">Entonces, ¿para qué la app?</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Para llegar a tus archivos locales.</li><li>Para usar tu navegador.</li><li>Para acciones en tu computadora.</li></ul></div></div></div><div class=\"block block-pink\"><div class=\"block-title\">Requisito</div>Para archivos locales, el navegador o tu equipo, la aplicación de escritorio debe estar abierta.</div>"
+    },
+    {
+        "titulo": "Superficies",
+        "num": "10 / 32",
+        "body": "<table><tr><th>Dónde</th><th>Para qué sirve</th><th>Detalle</th></tr><tr><td>Escritorio</td><td>Trabajar con carpetas y archivos</td><td>macOS, Windows y Linux (beta)</td></tr><tr><td>Web</td><td>Revisar, continuar y descargar</td><td>En planes de pago</td></tr><tr><td>Móvil</td><td>Seguimiento y preguntas del agente</td><td>Revisar avances</td></tr><tr><td>Chrome</td><td>Trabajar con lo que tienes abierto</td><td>Panel lateral, plan de pago</td></tr></table>"
+    },
+    {
+        "titulo": "Requisitos",
+        "num": "11 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Suscripción de pago: Pro, Max, Ultra, Team o Enterprise.</li><li>Aplicación de escritorio para archivos locales.</li><li>Conexión a internet estable durante la tarea.</li><li>Cuenta de Claude activa y actualizada.</li><li>Una carpeta ordenada con la información del negocio.</li></ul><div class=\"block block-vino\"><div class=\"block-title\">Gratis</div>Cowork no está disponible en el plan gratuito. Si no tienes plan, practica en modo demostración.</div>"
+    },
+    {
+        "titulo": "Planes",
+        "num": "12 / 32",
+        "body": "<table><tr><th>Plan</th><th>Acceso a Cowork</th><th>Nota</th></tr><tr><td>Pro / Max / Ultra</td><td>Sí</td><td>Uso personal intensivo</td></tr><tr><td>Team</td><td>Sí (puede estar en beta)</td><td>Requiere administración</td></tr><tr><td>Enterprise</td><td>Sí, si el administrador lo habilita</td><td>Políticas de la organización</td></tr><tr><td>Gratis</td><td>No</td><td>Usa otro plan o demostración</td></tr></table>"
+    },
+    {
+        "titulo": "Primeros pasos",
+        "num": "13 / 32",
+        "body": "<ol style=\"font-size:16px;line-height:2.1;\"><li>Abre Claude en la web, escritorio o móvil.</li><li>En el cuadro de mensajes elige «Cowork».</li><li>Describe la tarea con el resultado esperado.</li><li>Revisa el plan que propone.</li><li>Deja que trabaje y revisa la entrega.</li></ol><div class=\"block block-blue\"><div class=\"block-title\">Nota</div>Si tu interfaz ya no muestra «Chat» y «Cowork», tienes la experiencia nueva: describe la tarea directamente.</div>"
+    },
+    {
+        "titulo": "La interfaz",
+        "num": "14 / 32",
+        "body": "<table><tr><th>Elemento</th><th>Para qué sirve</th></tr><tr><td>Cuadro de mensajes</td><td>Escribir la tarea</td></tr><tr><td>Selector de modo</td><td>Manual, Auto o Skip</td></tr><tr><td>Botón +</td><td>Adjuntar archivos y conectar carpetas</td></tr><tr><td>Barra lateral</td><td>Tareas, proyectos y programadas</td></tr><tr><td>Panel de avance</td><td>Plan, pasos y archivos generados</td></tr><tr><td>Ajustes de Cowork</td><td>Instrucciones globales y preferencias</td></tr></table>"
+    },
+    {
+        "titulo": "Qué puedes pedirle",
+        "num": "15 / 32",
+        "body": "<table style=\"font-size:15px;\"><tr><th>Tipo de tarea</th><th>Ejemplo</th></tr><tr><td>Reportes</td><td>Cierre mensual de ventas en Excel</td></tr><tr><td>Cotizaciones</td><td>Cotización en Word con tu plantilla</td></tr><tr><td>Resúmenes</td><td>Resumen ejecutivo de una página en PDF</td></tr><tr><td>Organización</td><td>Ordenar carpetas y renombrar archivos</td></tr><tr><td>Investigación</td><td>Comparar tres proveedores</td></tr><tr><td>Presentaciones</td><td>Diapositivas a partir de notas</td></tr></table>"
+    },
+    {
+        "titulo": "Ejemplo: cierre de mes",
+        "num": "16 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Una ferretería reúne ventas, tickets y una plantilla en una carpeta. Encarga:</p><div class=\"block block-vino\"><div class=\"block-title\">Instrucción</div>«Con los archivos de esta carpeta, arma el reporte mensual en Excel con ventas por producto, gastos por categoría, utilidad y tres conclusiones. Usa la plantilla y no inventes datos: si falta algo, pregúntame».</div><div class=\"block block-blue\"><div class=\"block-title\">Qué hace el agente</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Revisa los archivos.</li><li>Detecta un gasto sin categoría.</li><li>Pregunta antes de suponer.</li><li>Entrega el Excel con fórmulas y conclusiones.</li></ul></div>"
+    },
+    {
+        "titulo": "Qué hace con tus archivos",
+        "num": "17 / 32",
+        "body": "<div class=\"columns\"><div><div class=\"block block-blue\"><div class=\"block-title\">Puede</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Leer los archivos de la carpeta conectada.</li><li>Crear archivos nuevos.</li><li>Modificar los que autorices.</li><li>Organizar y renombrar.</li></ul></div></div><div><div class=\"block\"><div class=\"block-title\">No puede</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Ver carpetas no conectadas.</li><li>Acceder a tu computadora sin la app.</li><li>Borrar sin pedir permiso.</li><li>Salir del espacio sin autorización.</li></ul></div></div></div>"
+    },
+    {
+        "titulo": "Entregables",
+        "num": "18 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Hojas de cálculo con fórmulas que funcionan.</li><li>Documentos con formato y plantillas.</li><li>Presentaciones a partir de notas.</li><li>PDF listos para enviar.</li><li>Carpetas ordenadas y renombradas.</li></ul><div class=\"block block-pink\"><div class=\"block-title\">Consejo</div>Pide siempre un formato concreto: «Excel con cuatro hojas» es mejor que «un reporte».</div>"
+    },
+    {
+        "titulo": "Subagentes",
+        "num": "19 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Cuando la tarea es grande, Cowork la divide en flujos y coordina <strong>subagentes en paralelo</strong>.</p><div class=\"columns\"><div><div class=\"block block-blue\"><div class=\"block-title\">Ventaja</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Menos tiempo total.</li><li>Trabajo simultáneo.</li><li>Cada flujo con su contexto.</li></ul></div></div><div><div class=\"block\"><div class=\"block-title\">Precaución</div><ul style=\"font-size:16px;line-height:2.1;\"><li>No deben tocar el mismo archivo.</li><li>Usa subcarpetas distintas.</li><li>Revisa la integración final.</li></ul></div></div></div>"
+    },
+    {
+        "titulo": "Tareas programadas",
+        "num": "20 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Puedes crear tareas que se ejecutan solas con una frecuencia.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Escribe /schedule dentro de una tarea.</li><li>También puedes abrir la sección de programadas.</li><li>Corren en la nube, sin tu equipo encendido.</li><li>Son útiles para cierres, cobranza y mantenimiento.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Empieza pequeño</div>Programa una tarea semanal y revisa la primera ejecución antes de confiar en ella.</div>"
+    },
+    {
+        "titulo": "Skills y plugins",
+        "num": "21 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Las <strong>skills</strong> enseñan al agente a hacer una tarea de una forma específica; los <strong>plugins</strong> agrupan skills, conectores y subagentes.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Sirven para estandarizar el trabajo.</li><li>Se pueden reutilizar en chat y en Cowork.</li><li>Un plugin puede incluir varias skills.</li><li>Solo instala los de fuentes confiables.</li></ul>"
+    },
+    {
+        "titulo": "Límites actuales",
+        "num": "22 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Las sesiones no se comparten con otras personas; sí los archivos generados.</li><li>Algunas funciones dependen del plan, país o versión.</li><li>El consumo de cuota crece con tareas largas.</li><li>No reemplaza tu criterio ni la validación profesional.</li></ul><div class=\"block block-pink\"><div class=\"block-title\">Realidad</div>La herramienta cambia con frecuencia. Los conceptos de contexto, encargo y revisión se mantienen.</div>"
+    },
+    {
+        "titulo": "Seguridad desde el inicio",
+        "num": "23 / 32",
+        "body": "<div class=\"block block-vino\"><div class=\"block-title\">Regla principal</div>La carpeta que conectas es la que el agente puede leer. No conectes datos que no necesitas.</div><ul style=\"font-size:17px;line-height:2.1;\"><li>Contraseñas, tarjetas e identificaciones: nunca.</li><li>Datos de clientes: solo si son indispensables y anonimizados.</li><li>Usa una subcarpeta temporal y bórrala al terminar.</li><li>Revisa los permisos antes de aprobar.</li></ul>"
+    },
+    {
+        "titulo": "Errores comunes",
+        "num": "24 / 32",
+        "body": "<table style=\"font-size:15px;\"><tr><th>Error</th><th>Consecuencia</th><th>Solución</th></tr><tr><td>Conectar la carpeta equivocada</td><td>Modifica otro proyecto</td><td>Revisar la ruta</td></tr><tr><td>Instrucción vaga</td><td>Resultado genérico</td><td>Usar los seis datos</td></tr><tr><td>No revisar la entrega</td><td>Errores con el cliente</td><td>Verificar cifras</td></tr><tr><td>Dejar todo en Skip</td><td>Riesgo de acciones no revisadas</td><td>Usar Manual</td></tr><tr><td>Carpeta desordenada</td><td>Mezcla archivos y datos</td><td>Ordenar antes de conectar</td></tr></table>"
+    },
+    {
+        "titulo": "Ejercicio",
+        "num": "25 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\"><strong>Meta:</strong> ejecutar tu primera tarea completa en Cowork.</p><ol style=\"font-size:16px;line-height:2.1;\"><li>Crea una carpeta con tres archivos reales (sin datos sensibles).</li><li>Conecta la carpeta y elige modo Manual.</li><li>Pide una tarea pequeña: resumen o tabla.</li><li>Revisa el plan y autoriza.</li><li>Verifica el archivo entregado.</li></ol><div class=\"block block-blue\"><div class=\"block-title\">Entregable</div>Captura del plan, del archivo generado y de tu revisión.</div>"
+    },
+    {
+        "titulo": "Checklist",
+        "num": "26 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Entendí la diferencia entre chat y agente.</li><li>Sé dónde corre Cowork y qué necesito.</li><li>Reconozco el ciclo de trabajo.</li><li>Conecté solo la carpeta necesaria.</li><li>Revisé el entregable antes de usarlo.</li></ul>"
+    },
+    {
+        "titulo": "Resumen",
+        "num": "27 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Cowork es un agente, no un chat.</li><li>Trabaja en la nube sobre las carpetas que autorizas.</li><li>Planifica, ejecuta y entrega archivos.</li><li>Puede coordinar subagentes y tareas programadas.</li><li>Tú mantienes el control y la revisión final.</li></ul><div class=\"block center\" style=\"margin-top:15px;\"><div class=\"block-title\">Frase final</div><em>El agente aporta el trabajo; tú aportas el criterio.</em></div>"
+    },
+    {
+        "titulo": "Autoevaluación",
+        "num": "28 / 32",
+        "body": "<ol style=\"font-size:17px;line-height:2.1;\"><li>¿Qué diferencia hay entre Claude y Claude Cowork?</li><li>¿Dónde corren las sesiones?</li><li>¿Para qué se necesita la aplicación de escritorio?</li><li>¿Qué pasos sigue el agente?</li><li>¿Qué tareas conviene delegar primero?</li></ol>"
+    },
+    {
+        "titulo": "Glosario",
+        "num": "29 / 32",
+        "body": "<table style=\"font-size:14px;\"><tr><th>Término</th><th>Significado</th></tr><tr><td>Agente</td><td>Sistema que planea y ejecuta tareas.</td></tr><tr><td>Cowork</td><td>Agente de escritorio de Anthropic.</td></tr><tr><td>Sandbox</td><td>Espacio delimitado de archivos y red.</td></tr><tr><td>Subagente</td><td>Agente auxiliar que hace una parte del trabajo.</td></tr><tr><td>Skill</td><td>Paquete de instrucciones para una tarea.</td></tr><tr><td>Plugin</td><td>Agrupación de skills, conectores y subagentes.</td></tr></table>"
+    },
+    {
+        "titulo": "Recursos oficiales",
+        "num": "30 / 32",
+        "body": "<div class=\"block block-blue\"><div class=\"block-title\">Fuentes</div><ul style=\"font-size:16px;line-height:2.1;\"><li>claude.com/product/cowork</li><li>Centro de ayuda de Anthropic: artículo 13345190</li><li>Uso seguro de Cowork: artículo 13364135</li><li>Tareas programadas: artículo 13854387</li><li>Proyectos: artículo 14116274</li></ul></div><p style=\"font-size:15px;line-height:1.7;margin-bottom:12px;\">La documentación se actualiza con frecuencia. Verifica los nombres de las funciones en tu versión.</p>"
+    },
+    {
+        "titulo": "Consejos",
+        "num": "31 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Empieza con una tarea pequeña y verificable.</li><li>Escribe el resultado esperado, no solo el tema.</li><li>Trabaja en modo Manual las primeras veces.</li><li>Guarda el enlace o la ruta de cada entrega.</li><li>Documenta lo que funcionó para repetirlo.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Siguiente paso</div>En el tema 2.2 aprenderás a conectar carpetas, proyectos e instrucciones para que el agente trabaje con el contexto de tu negocio.</div>"
+    },
+    {
+        "titulo": "Gracias por su atención",
+        "num": "32 / 32",
+        "body": "<div class=\"final\">\n            <h2>¿Dudas o comentarios?</h2>\n            <p>Participa en el foro del tema</p>\n            <p style=\"margin-top:30px;color:#3d5a96;font-weight:700;\">ICATHI 4.0 — Agentes de AI para la automatización del trabajo</p>\n        </div>"
+    }
+];
+
+let actual = 0;
+
+function renderSlide(i) {
+    const s = slides[i];
+    const c = document.getElementById('slides-container');
+    if (s.tipo === 'portada') {
+        c.innerHTML = '<div class="slide portada">' +
+            '<div class="portada-bg"></div>' +
+            '<div class="franja1"></div><div class="franja2"></div><div class="franja3"></div><div class="franja4"></div>' +
+            '<div class="portada-content">' +
+            '<div class="campus">CAMPUS VIRTUAL</div>' +
+            '<h1>Agentes de AI<span>para la automatización del trabajo</span></h1>' +
+            '<div class="tema-label">' + PORTADA.etiqueta + '</div>' +
+            '<div class="tema">' + PORTADA.tema + '</div>' +
+            '<div class="instituto">' + PORTADA.instituto + '</div>' +
+            '<div class="fecha">2026</div>' +
+            '</div></div>';
+    } else {
+        c.innerHTML = '<div class="slide">' +
+            '<div class="slide-header"><h2>' + s.titulo + '</h2><span class="num">' + s.num + '</span></div>' +
+            '<div class="slide-body">' + s.body + '</div>' +
+            '<div class="slide-footer"><span>ICATHI 4.0</span><span>' + s.num + '</span></div>' +
+            '</div>';
+    }
+    document.getElementById('counter').textContent = 'Diapositiva ' + (i + 1) + ' de ' + slides.length;
+    document.querySelectorAll('.nav-bar button').forEach((b, idx) => {
+        b.classList.toggle('activo', idx === i);
+    });
+}
+
+function sig() {
+    if (actual < slides.length - 1) { actual++; renderSlide(actual); }
+}
+function ant() {
+    if (actual > 0) { actual--; renderSlide(actual); }
+}
+
+// Nav bar
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('div');
+    nav.className = 'nav-bar';
+    slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.onclick = () => { actual = i; renderSlide(i); };
+        nav.appendChild(b);
+    });
+    document.body.insertBefore(nav, document.querySelector('.nav-controls'));
+    renderSlide(0);
+});
+</script>
+
+</body>
+</html>
